@@ -20,8 +20,8 @@ const features = [
 ];
 
 const demoAccounts = [
-  { label: "Manager", email: "admin@crm.com" },
-  { label: "Salesperson", email: "john@crm.com" },
+  { label: "Manager", email: "admin@crm.com", password: "password123" },
+  { label: "Salesperson", email: "slivinkumarkrr@gmail.com", password: "12345@Qwerty" },
 ];
 
 export default function Login() {
@@ -37,8 +37,8 @@ export default function Login() {
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const fillDemo = (email) => {
-    setForm({ email, password: "password123" });
+  const fillDemo = (account) => {
+    setForm({ email: account.email, password: account.password });
     setErrors({});
     setApiError("");
   };
@@ -230,13 +230,20 @@ export default function Login() {
                   clickable
                   color="primary"
                   variant="outlined"
-                  onClick={() => fillDemo(account.email)}
+                  onClick={() => fillDemo(account)}
                 />
               ))}
             </Box>
-            <Typography variant="caption" color="text.secondary">
-              Demo: admin@crm.com / password123
-            </Typography>
+            {demoAccounts.map((account) => (
+              <Typography
+                key={account.email}
+                variant="caption"
+                color="text.secondary"
+                sx={{ display: "block", wordBreak: "break-word" }}
+              >
+                {account.label}: {account.email} / {account.password}
+              </Typography>
+            ))}
           </Box>
         </Paper>
       </Box>
